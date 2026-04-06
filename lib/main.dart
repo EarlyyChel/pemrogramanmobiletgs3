@@ -11,7 +11,14 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Belajar Flutter',
-      theme: ThemeData(primarySwatch: Colors.blue),
+      theme: ThemeData(
+        primarySwatch: Colors.deepPurple,
+        scaffoldBackgroundColor: const Color(0xFFF3E5F5),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFF7E57C2),
+          foregroundColor: Colors.white,
+        ),
+      ),
       home: Scaffold(
         appBar: AppBar(
           title: const Text(
@@ -19,10 +26,8 @@ class MyApp extends StatelessWidget {
             style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
-              color: Colors.white,
             ),
           ),
-          backgroundColor: const Color.fromARGB(255, 225, 135, 165),
           actions: [
             IconButton(
               icon: const Icon(Icons.info_outline),
@@ -62,49 +67,60 @@ class MyApp extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(16),
               child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF9575CD),
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 30, vertical: 15),
+                ),
                 onPressed: () {
                   //Aksi ketika tombol ditekan
                 },
-                child: const Text('Tekan Saya',)
+                child: const Text('Tekan Saya'),
               ),
             ),
             Container(
               padding: const EdgeInsets.all(16),
               child: const Text(
-              'Ini adalah aplikasi Flutter sederhana.',
-              style: TextStyle(fontSize: 16),
+                'Ini adalah aplikasi Flutter sederhana.',
+                style: TextStyle(fontSize: 16),
               ),
             )
-          ]
+          ],
         ),
         floatingActionButton: FloatingActionButton(
+          backgroundColor: const Color(0xFF7E57C2),
           onPressed: () {
             // Aksi ketika tombol FAB ditekan
           },
           child: const Icon(Icons.send),
         ),
         bottomNavigationBar: BottomNavigationBar(
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Home',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.search),
-            label: 'Search',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: 'Profile',
-          ),
-        ],
+          selectedItemColor: const Color(0xFF7E57C2),
+          unselectedItemColor: Colors.grey,
+          items: const [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.home),
+              label: 'Home',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.search),
+              label: 'Search',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.person),
+              label: 'Profile',
+            ),
+          ],
         ),
         drawer: Drawer(
           child: ListView(
             padding: EdgeInsets.zero,
-            children: [ // Hapus const di sini agar lebih fleksibel
+            children: [
               const DrawerHeader(
-                decoration: BoxDecoration(color: Color.fromARGB(255, 189, 97, 127)),
+                decoration: BoxDecoration(
+                  color: Color(0xFF7E57C2),
+                ),
                 child: Text(
                   'Menu',
                   style: TextStyle(color: Colors.white, fontSize: 24),
